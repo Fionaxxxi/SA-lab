@@ -1,0 +1,78 @@
+{
+  "id": "f72154096c084e3f93c94c19b53bf25a",
+  "condition": "DESKTOP_LOCAL_INPUT_NOT_HUMAN_REVIEWED",
+  "formal_evaluation": false,
+  "source_wav": "S03.wav",
+  "audio_sha256": "099f79de1dfe0b1ee31eaee349dfc9818d391d6fe07b2954154d213116ee4ca1",
+  "audio_duration_s": 14.8906875,
+  "model_version": "modelset-e8f8c211226b-066409f3d9db-9ba59cbaae79",
+  "config_version": "rules-v2",
+  "reference_keypoints": [
+    {
+      "keypoint_id": "k1",
+      "text": "了解居民需求和常见骗局"
+    },
+    {
+      "keypoint_id": "k2",
+      "text": "联合社区分人群开展案例宣传"
+    },
+    {
+      "keypoint_id": "k3",
+      "text": "提醒保护验证码并谨慎转账"
+    },
+    {
+      "keypoint_id": "k4",
+      "text": "活动后收集反馈并回访"
+    }
+  ],
+  "model_load_ms": 69506.3181000296,
+  "inference_ms": 9711.804400023539,
+  "total_ms": 79248.27160005225,
+  "module_ms": {
+    "M1": 320.4249999835156,
+    "M2": 8484.540500037838,
+    "M3": 900.4643999505788,
+    "M4": 5.53969998145476
+  },
+  "transcript": {
+    "full_text": "我会先摸清居民被骗的常见情形告诉大家短信验证码不能交给陌生人汇款之前应电话核实之后问问居民是否听懂再去看看高风险住户",
+    "segments": [
+      {
+        "segment_id": "seg1",
+        "start_sample": 18976,
+        "end_sample": 226272,
+        "text": "我会先摸清居民被骗的常见情形告诉大家短信验证码不能交给陌生人汇款之前应电话核实之后问问居民是否听懂再去看看高风险住户"
+      }
+    ]
+  },
+  "matches": [
+    {
+      "keypoint_id": "k1",
+      "score": 0.6055534605840198,
+      "covered": true,
+      "evidence_sentence_id": "s2",
+      "evidence_text": "我会先摸清居民被骗的常见情形告诉大家短信验证码不能交给陌"
+    },
+    {
+      "keypoint_id": "k2",
+      "score": 0.3619752965355288,
+      "covered": false,
+      "evidence_sentence_id": "s5",
+      "evidence_text": "之后问问居民是否听懂"
+    },
+    {
+      "keypoint_id": "k3",
+      "score": 0.6456695710622871,
+      "covered": true,
+      "evidence_sentence_id": "s3",
+      "evidence_text": "告诉大家短信验证码不能交给陌生人汇款之前应电话核实"
+    },
+    {
+      "keypoint_id": "k4",
+      "score": 0.4582979246590594,
+      "covered": false,
+      "evidence_sentence_id": "s4",
+      "evidence_text": "生人汇款之前应电话核实"
+    }
+  ]
+}
