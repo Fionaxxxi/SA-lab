@@ -36,6 +36,7 @@ class TaskCoordinator(
     private val remote: ModuleExecutor,
     private val journal: TaskJournal,
     private val events: EventSink,
+    private val localFallbackBudget: (Module) -> Long? = { null },
 ) {
     private var current: TaskRecord? = null
     private var workerTask: String? = null
@@ -162,14 +163,15 @@ class TaskCoordinator(
     }
 
     private fun isActive(record: TaskRecord): Boolean =
-        current?.taskId == record.taskId && current?.attempt == record.attempt && current?.status == TaskStatus.RUNNING
+        current?.taskId == record.taskId && current?.status == TaskStatus.RUNNING
 
-    private fun step(active: TaskRecord, module: Module, input: ModuleInput, deadline: Long): ModuleOutput {
+    private fun step(active: TaskRecord, module: Module, input: ModuleInput, deadline: Long, forcedSide: Executor? = null): ModuleOutput {
         synchronized(this) { if (!isActive(active)) throw TaskStopped() }
         val plan = active.plan
         val remaining = deadline - nowMs()
-        val id = CallId(active.taskId, active.attempt, module, plan.planVersion, plan.modelVersion, plan.configVersion)
-        val side = plan.executor(module)
+        val attempt = synchronized(this) { checkNotNull(current).attempt }
+        val id = CallId(active.taskId, attempt, module, plan.planVersion, plan.modelVersion, plan.configVersion)
+        val side = forcedSide ?: plan.executor(module)
         val started = nowMs()
         val result = if (remaining <= 0) {
             ModuleResult.Error(id, side, Timing(0, moduleTimeKnown = false), ErrorCode.DEADLINE_EXCEEDED)
@@ -197,9 +199,17 @@ class TaskCoordinator(
             }
             publish(TaskEvent(record, "MODULE_END", if (code == null) "OK" else "ERROR",
                 module, side, result.timing, code))
-            if (code != null) throw ModuleFailure(code)
-            return (result as ModuleResult.Ok).output
+            if (code == null) return (result as ModuleResult.Ok).output
+            val retryable = code in setOf(ErrorCode.REMOTE_UNREACHABLE, ErrorCode.DEADLINE_EXCEEDED, ErrorCode.BUSY)
+            val needed = if (side == Executor.REMOTE && retryable && record.attempt == 1 &&
+                record.experiment == null) localFallbackBudget(module) else null
+            if (needed == null || needed <= 0 || deadline - nowMs() < needed) throw ModuleFailure(code)
+            val retry = checkNotNull(current).copy(attempt = 2)
+            journal.save(retry)
+            current = retry
+            publish(TaskEvent(retry, "FALLBACK", "STARTED", module, Executor.LOCAL, error = code))
         }
+        return step(active, module, input, deadline, Executor.LOCAL)
     }
 
     private fun finish(record: TaskRecord, status: TaskStatus, code: ErrorCode?) {

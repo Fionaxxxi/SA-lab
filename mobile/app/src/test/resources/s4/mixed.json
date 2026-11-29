@@ -1,0 +1,86 @@
+{
+  "profile": {
+    "schema_version": 1,
+    "condition": "FIXTURE",
+    "modules": {
+      "M1": {
+        "phone_ms": 900,
+        "desktop_ms": 200,
+        "upload_ms": 400,
+        "download_ms": 400,
+        "rtt_ms": 20,
+        "codec_ms": 10
+      },
+      "M2": {
+        "phone_ms": 4000,
+        "desktop_ms": 1300,
+        "upload_ms": 300,
+        "download_ms": 200,
+        "rtt_ms": 20,
+        "codec_ms": 10
+      },
+      "M3": {
+        "phone_ms": 1000,
+        "desktop_ms": 300,
+        "upload_ms": 50,
+        "download_ms": 50,
+        "rtt_ms": 20,
+        "codec_ms": 10
+      },
+      "M4": {
+        "phone_ms": 20,
+        "desktop_ms": 10,
+        "upload_ms": 20,
+        "download_ms": 20,
+        "rtt_ms": 20,
+        "codec_ms": 10
+      }
+    }
+  },
+  "cost_ms": 3180,
+  "run": {
+    "schema_version": 1,
+    "run_id": "s4-fixture-mixed",
+    "measurement_version": "measurement-v1",
+    "condition": "FIXTURE",
+    "device": {
+      "device_id": "jvm-fixture",
+      "model": "Windows JVM",
+      "android_version": null,
+      "abi": null,
+      "power_mode": null,
+      "charging": null,
+      "battery_percent": null,
+      "temperature_c": null
+    },
+    "network": {
+      "mode": "LOOPBACK",
+      "actual_bandwidth_mbps": null,
+      "actual_rtt_ms": null,
+      "profile_id": "windows-localhost"
+    },
+    "input": {
+      "source": "IMPORT",
+      "duration_s": 0.000125,
+      "keypoint_count": 1,
+      "sample_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "topic_set": "synthetic-pcm"
+    },
+    "runtime": {
+      "plan_version": "s4-fd13e04f780d6e49",
+      "model_version": "modelset-demo",
+      "config_version": "rules-demo",
+      "apk_commit": null,
+      "service_commit": null,
+      "model_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "apk_version": null,
+      "warmup": "WARM",
+      "cache_policy": "FIXTURE",
+      "mode": "MANUAL_MIXED",
+      "remote_modules": [
+        "M2",
+        "M3"
+      ]
+    }
+  }
+}
