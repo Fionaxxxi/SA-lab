@@ -190,7 +190,10 @@ class MainActivity : Activity() {
                         if (display.viewTreeObserver.isAlive) display.viewTreeObserver.removeOnDrawListener(this)
                         if (worker.isShutdown || isDestroyed || coordinator !== engine) return@post
                         val visible = System.nanoTime()
-                        worker.execute { engine.markFeedbackVisible(record.taskId, record.attempt, visible) }
+                        worker.execute {
+                            if (engine.markFeedbackVisible(record.taskId, record.attempt, visible))
+                                runOnUiThread { if (coordinator === engine) nextBatch() }
+                        }
                     }
                 }
             }
@@ -253,6 +256,19 @@ class MainActivity : Activity() {
                 "model_manifest_sha256" to info.modelManifestSha256))
     }
 
+    private var batchRemaining = 0
+    private var batchAdvance: (() -> Unit)? = null
+
+    private fun nextBatch() {
+        if (isDestroyed || cancelled.get() || batchRemaining <= 0) {
+            batchRemaining = 0
+            batchAdvance = null
+            return
+        }
+        batchRemaining--
+        batchAdvance?.invoke()
+    }
+
     private fun analyze(source: InputSource, submitted: Long, audio: () -> PreparedAudio) {
         val address = server.text.toString(); val credential = token.text.toString()
         val run = activeRun; val catalog = activeCatalog
@@ -306,7 +322,7 @@ class MainActivity : Activity() {
                     if (source == InputSource.RECORDING) lastAudio.save(captured.audio)
                     captured.audio
                 }
-                runOnUiThread { if (!isDestroyed && coordinator === engine) engine.current()?.let { showRecord(engine, it) } }
+                runOnUiThread { if (!isDestroyed && coordinator === engine) engine.current()?.let { showRecord(engine, it); if (it.status == TaskStatus.FAILED) display.post { if (coordinator === engine) nextBatch() } } }
             } catch (error: Throwable) {
                 if (error is VirtualMachineError || error is ThreadDeath) throw error
                 // 面向用户的失败文案：只给可执行的动作，不回显异常 message，
@@ -319,7 +335,7 @@ class MainActivity : Activity() {
                     error is IllegalArgumentException && error.message != null -> error.message!!
                     else -> "已中止：" + error.javaClass.simpleName
                 }
-                runOnUiThread { setStatus("执行或配置校验失败：" + message) }
+                runOnUiThread { batchRemaining = 0; batchAdvance = null; setStatus("执行或配置校验失败：" + message) }
             } finally { busy.set(false) }
         }
     }
@@ -333,9 +349,28 @@ class MainActivity : Activity() {
             return
         }
         if (code == 10) {
-            analyze(InputSource.IMPORT, System.nanoTime()) {
+            val launch = { analyze(InputSource.IMPORT, System.nanoTime()) {
                 val bytes = readBounded(checkNotNull(contentResolver.openInputStream(uri)))
                 PreparedAudio(ByteArrayInputStream(bytes).use(WavPcmIO::read), ExperimentFiles.sha256(bytes))
+            } }
+            if (activeRun == null || activeCatalog == null) launch()
+            else {
+                val count = android.widget.EditText(this).apply {
+                    inputType = android.text.InputType.TYPE_CLASS_NUMBER
+                    setText("1")
+                }
+                android.app.AlertDialog.Builder(this).setTitle("运行次数（1–100）")
+                    .setView(count).setNegativeButton("取消", null)
+                    .setPositiveButton("开始") { _, _ ->
+                        val total = count.text.toString().toIntOrNull()
+                        if (total == null || total !in 1..100 || busy.get()) {
+                            setStatus("请输入 1–100，或等待当前任务")
+                        } else {
+                            batchRemaining = total - 1
+                            batchAdvance = if (total > 1) launch else null
+                            launch()
+                        }
+                    }.show()
             }
             return
         }

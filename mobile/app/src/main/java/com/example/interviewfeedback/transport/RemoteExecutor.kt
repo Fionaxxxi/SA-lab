@@ -19,6 +19,8 @@ class RemoteExecutor(
     client: OkHttpClient = OkHttpClient(),
 ) : ModuleExecutor {
     private val http = client.newBuilder()
+        // The task budget below bounds the entire call, including inference.
+        .readTimeout(0, TimeUnit.MILLISECONDS)
         .followRedirects(false).followSslRedirects(false).retryOnConnectionFailure(false).build()
 
     init {

@@ -1,0 +1,88 @@
+{
+  "profile": {
+    "schema_version": 1,
+    "condition": "FIXTURE",
+    "modules": {
+      "M1": {
+        "phone_ms": 1,
+        "desktop_ms": 0,
+        "upload_ms": 0,
+        "download_ms": 0,
+        "rtt_ms": 0,
+        "codec_ms": 0
+      },
+      "M2": {
+        "phone_ms": 1,
+        "desktop_ms": 0,
+        "upload_ms": 0,
+        "download_ms": 0,
+        "rtt_ms": 0,
+        "codec_ms": 0
+      },
+      "M3": {
+        "phone_ms": 1,
+        "desktop_ms": 0,
+        "upload_ms": 0,
+        "download_ms": 0,
+        "rtt_ms": 0,
+        "codec_ms": 0
+      },
+      "M4": {
+        "phone_ms": 1,
+        "desktop_ms": 0,
+        "upload_ms": 0,
+        "download_ms": 0,
+        "rtt_ms": 0,
+        "codec_ms": 0
+      }
+    }
+  },
+  "cost_ms": 0,
+  "run": {
+    "schema_version": 1,
+    "run_id": "s4-fixture-remote",
+    "measurement_version": "measurement-v1",
+    "condition": "FIXTURE",
+    "device": {
+      "device_id": "jvm-fixture",
+      "model": "Windows JVM",
+      "android_version": null,
+      "abi": null,
+      "power_mode": null,
+      "charging": null,
+      "battery_percent": null,
+      "temperature_c": null
+    },
+    "network": {
+      "mode": "LOOPBACK",
+      "actual_bandwidth_mbps": null,
+      "actual_rtt_ms": null,
+      "profile_id": "windows-localhost"
+    },
+    "input": {
+      "source": "IMPORT",
+      "duration_s": 0.000125,
+      "keypoint_count": 1,
+      "sample_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "topic_set": "synthetic-pcm"
+    },
+    "runtime": {
+      "plan_version": "s4-eefa5c771e32cd5a",
+      "model_version": "modelset-demo",
+      "config_version": "rules-demo",
+      "apk_commit": null,
+      "service_commit": null,
+      "model_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "apk_version": null,
+      "warmup": "WARM",
+      "cache_policy": "FIXTURE",
+      "mode": "REMOTE",
+      "remote_modules": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ]
+    }
+  }
+}

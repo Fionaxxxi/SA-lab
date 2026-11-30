@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "condition": "FIXTURE",
+  "modules": {
+    "M1": {
+      "phone_ms": 900,
+      "desktop_ms": 200,
+      "upload_ms": 400,
+      "download_ms": 400,
+      "rtt_ms": 20,
+      "codec_ms": 10
+    },
+    "M2": {
+      "phone_ms": 4000,
+      "desktop_ms": 1300,
+      "upload_ms": 300,
+      "download_ms": 200,
+      "rtt_ms": 20,
+      "codec_ms": 10
+    },
+    "M3": {
+      "phone_ms": 1000,
+      "desktop_ms": 300,
+      "upload_ms": 50,
+      "download_ms": 50,
+      "rtt_ms": 20,
+      "codec_ms": 10
+    },
+    "M4": {
+      "phone_ms": 20,
+      "desktop_ms": 10,
+      "upload_ms": 20,
+      "download_ms": 20,
+      "rtt_ms": 20,
+      "codec_ms": 10
+    }
+  }
+}
