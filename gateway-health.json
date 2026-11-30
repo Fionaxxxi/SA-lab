@@ -1,0 +1,21 @@
+{
+    "service_version":  "0.1.0-s3",
+    "schema_version":  1,
+    "model_version":  "modelset-e8f8c211226b-066409f3d9db-9ba59cbaae79",
+    "config_version":  "rules-v2",
+    "demo":  false,
+    "modules":  {
+                    "M1":  {
+                               "available":  true
+                           },
+                    "M2":  {
+                               "available":  true
+                           },
+                    "M3":  {
+                               "available":  true
+                           },
+                    "M4":  {
+                               "available":  true
+                           }
+                }
+}
