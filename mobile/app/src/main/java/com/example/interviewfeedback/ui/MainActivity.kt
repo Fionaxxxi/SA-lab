@@ -36,6 +36,10 @@ class MainActivity : Activity() {
     private lateinit var samplePicker: Spinner
     private lateinit var experiments: FileExperimentStore
     private lateinit var deviceId: String
+    @Volatile private var s5Costs: Map<Module, StaticPlacement.Cost>? = null
+    @Volatile private var s5Placement: DynamicPlacement? = null
+    @Volatile private var s5Degraded = false
+
     private var activeRun: RunDefinition? = null
     private var activeCatalog: SampleCatalog? = null
     private var visibleScheduled: String? = null
@@ -73,6 +77,16 @@ class MainActivity : Activity() {
                     }
                 }
             }
+        }
+        button("S5 导入成本表") { choose("application/json", 18) }
+        button("S5 切换模拟链路") {
+            s5Degraded = !s5Degraded
+            setStatus(if (s5Degraded) "S5 模拟弱网，后续任务重新估价" else "S5 正常链路，后续任务重新估价")
+        }
+        button("S5 退出动态模式") {
+            if (busy.get()) { setStatus("请先结束当前任务"); return@button }
+            s5Costs = null; s5Placement = null; s5Degraded = false
+            setStatus("已退出 S5 动态模式")
         }
         button("导入运行配置 JSON") { choose("application/json", 14) }
         button("导入样本清单 JSON") { choose("application/json", 15) }
@@ -299,20 +313,38 @@ class MainActivity : Activity() {
                     PlanMode.REMOTE -> setOf(Module.M1, Module.M2, Module.M3, Module.M4)
                     PlanMode.MANUAL_MIXED -> setOf(Module.M2, Module.M3)
                 }
-                val plan = bound?.plan ?: ExecutionPlan("manual-" + selected.name, deviceId,
+                val costs = s5Costs
+                val degraded = s5Degraded
+                val decision = costs?.let { normal ->
+                    check(bound == null) { "S5 请先退出 S4 实验模式" }
+                    val controller = s5Placement ?: DynamicPlacement(
+                        ExecutionPlan("s5-initial", deviceId, info.modelVersion, info.configVersion, PlanMode.LOCAL),
+                        minimumSavingMs = 200, holdMs = 3000, confirmations = 2
+                    ).also { s5Placement = it }
+                    val adjusted = if (degraded) normal.mapValues { (_, cost) ->
+                        cost.copy(rttMs = (cost.rttMs + 120000).coerceAtMost(1_000_000_000L))
+                    } else normal
+                    controller.observe(adjusted, System.nanoTime() / 1_000_000L)
+                }
+                val plan = decision?.plan ?: bound?.plan ?: ExecutionPlan("manual-" + selected.name, deviceId,
                     info.modelVersion, info.configVersion, selected, remoteNodes)
                 val keypoints = bound?.sample?.keypoints ?: manualPoints
                 require(keypoints.isNotEmpty()) { "请填写参考要点" }
-                val local = if (plan.mode == PlanMode.REMOTE) ModuleExecutor { throw ModuleFailure(ErrorCode.MODEL_UNAVAILABLE) }
+                val local = if (plan.mode == PlanMode.REMOTE && costs == null) ModuleExecutor { throw ModuleFailure(ErrorCode.MODEL_UNAVAILABLE) }
                 else { if (modules == null) modules = RealModules(directory); LocalExecutor(checkNotNull(modules)) }
                 val remote = if (plan.mode == PlanMode.LOCAL) ModuleExecutor { throw ModuleFailure(ErrorCode.REMOTE_UNREACHABLE) }
                     else RemoteExecutor(address.toHttpUrl(), credential)
-                val engine = TaskCoordinator(local, remote, FileTaskJournal(File(filesDir, "tasks")), eventSink())
+                val engine = TaskCoordinator(local, remote, FileTaskJournal(File(filesDir, "tasks")), eventSink()) { node ->
+                    costs?.entries?.filter { it.key.ordinal >= node.ordinal }?.sumOf { it.value.phoneMs }
+                        ?.let { estimate -> (estimate * 2 + 1000).coerceAtLeast(2000) }
+                }
                 coordinator = engine
                 if (cancelled.get()) return@execute
                 val task = engine.begin(plan, source, bound?.runId ?: ("manual-" + UUID.randomUUID()),
                     bound?.sample?.id ?: ("unregistered-" + UUID.randomUUID()), bound?.sample?.effective,
                     submittedAtNanos = submitted, experiment = bound?.link)
+                if (decision != null) eventSink().append(TaskEvent(task, "S5_DECISION",
+                    (if (degraded) "SIMULATED_WEAK_" else "BASELINE_") + decision.reason.name))
                 runOnUiThread { screen.setReference(keypoints); if (bound != null) points.setText(keypoints.joinToString("\n") { it.text }) }
                 if (cancelled.get()) engine.cancel(task.taskId)
                 engine.run(task.taskId, keypoints, 120000, priorAudioPreparationMs = prepMs) {
@@ -396,11 +428,25 @@ class MainActivity : Activity() {
                         runOnUiThread { activeCatalog = catalog; refreshExperiment() }
                     }
                     16 -> checkNotNull(contentResolver.openOutputStream(uri)).use { it.write(deviceInfo().toString(2).toByteArray(Charsets.UTF_8)) }
+                    18 -> {
+                        require(activeRun == null && activeCatalog == null) { "先退出实验模式，再导入 S5 成本表" }
+                        val document = JSONObject(readBounded(checkNotNull(contentResolver.openInputStream(uri))).toString(Charsets.UTF_8))
+                        require(document.getInt("schema_version") == 1)
+                        val rows = document.getJSONObject("modules")
+                        val parsed = listOf(Module.M1, Module.M2, Module.M3, Module.M4).associateWith { node ->
+                            val row = rows.getJSONObject(node.name)
+                            StaticPlacement.Cost(row.getLong("phone_ms"), row.getLong("desktop_ms"),
+                                row.getLong("upload_ms"), row.getLong("download_ms"),
+                                row.getLong("rtt_ms"), row.getLong("codec_ms"))
+                        }
+                        s5Placement = null; s5Degraded = false; s5Costs = parsed
+                    }
                     17 -> experiments.export(File(filesDir, "events.jsonl"), checkNotNull(contentResolver.openOutputStream(uri)))
                 }
                 val completed = when (code) {
                     11 -> "模型导入成功，文件已校验，可选择 LOCAL 开始分析"
                     12 -> "WAV 导出成功，请在所选保存位置查看 answer.wav"
+                    18 -> "S5 成本表已加载，请输入标准要点并提交音频"
                     13 -> "事件日志导出成功"
                     else -> "导入或导出完成"
                 }

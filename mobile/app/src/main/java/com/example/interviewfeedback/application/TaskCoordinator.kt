@@ -171,7 +171,7 @@ class TaskCoordinator(
         val remaining = deadline - nowMs()
         val attempt = synchronized(this) { checkNotNull(current).attempt }
         val id = CallId(active.taskId, attempt, module, plan.planVersion, plan.modelVersion, plan.configVersion)
-        val side = forcedSide ?: plan.executor(module)
+        val side = forcedSide ?: if (attempt > 1) Executor.LOCAL else plan.executor(module)
         val started = nowMs()
         val result = if (remaining <= 0) {
             ModuleResult.Error(id, side, Timing(0, moduleTimeKnown = false), ErrorCode.DEADLINE_EXCEEDED)
