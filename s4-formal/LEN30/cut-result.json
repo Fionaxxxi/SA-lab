@@ -1,0 +1,147 @@
+{
+  "minimum_cut": {
+    "placement": "0110",
+    "remote_modules": [
+      "M2",
+      "M3"
+    ],
+    "cost_ms": 8287
+  },
+  "runtime": {
+    "plan_version": "s4-f9197de6b1e0d502",
+    "mode": "MANUAL_MIXED",
+    "remote_modules": [
+      "M2",
+      "M3"
+    ]
+  },
+  "enumeration": [
+    {
+      "placement": "0000",
+      "remote_modules": [],
+      "cost_ms": 15779
+    },
+    {
+      "placement": "0001",
+      "remote_modules": [
+        "M4"
+      ],
+      "cost_ms": 15819
+    },
+    {
+      "placement": "0010",
+      "remote_modules": [
+        "M3"
+      ],
+      "cost_ms": 15673
+    },
+    {
+      "placement": "0011",
+      "remote_modules": [
+        "M3",
+        "M4"
+      ],
+      "cost_ms": 15713
+    },
+    {
+      "placement": "0100",
+      "remote_modules": [
+        "M2"
+      ],
+      "cost_ms": 8393
+    },
+    {
+      "placement": "0101",
+      "remote_modules": [
+        "M2",
+        "M4"
+      ],
+      "cost_ms": 8433
+    },
+    {
+      "placement": "0110",
+      "remote_modules": [
+        "M2",
+        "M3"
+      ],
+      "cost_ms": 8287
+    },
+    {
+      "placement": "0111",
+      "remote_modules": [
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "cost_ms": 8327
+    },
+    {
+      "placement": "1000",
+      "remote_modules": [
+        "M1"
+      ],
+      "cost_ms": 15971
+    },
+    {
+      "placement": "1001",
+      "remote_modules": [
+        "M1",
+        "M4"
+      ],
+      "cost_ms": 16011
+    },
+    {
+      "placement": "1010",
+      "remote_modules": [
+        "M1",
+        "M3"
+      ],
+      "cost_ms": 15865
+    },
+    {
+      "placement": "1011",
+      "remote_modules": [
+        "M1",
+        "M3",
+        "M4"
+      ],
+      "cost_ms": 15905
+    },
+    {
+      "placement": "1100",
+      "remote_modules": [
+        "M1",
+        "M2"
+      ],
+      "cost_ms": 8585
+    },
+    {
+      "placement": "1101",
+      "remote_modules": [
+        "M1",
+        "M2",
+        "M4"
+      ],
+      "cost_ms": 8625
+    },
+    {
+      "placement": "1110",
+      "remote_modules": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "cost_ms": 8479
+    },
+    {
+      "placement": "1111",
+      "remote_modules": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "cost_ms": 8519
+    }
+  ]
+}

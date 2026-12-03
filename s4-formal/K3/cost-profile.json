@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "condition": "ESTIMATED",
+  "modules": {
+    "M1": {
+      "phone_ms": 129,
+      "desktop_ms": 63,
+      "upload_ms": 116,
+      "download_ms": 40,
+      "rtt_ms": 5,
+      "codec_ms": 38
+    },
+    "M2": {
+      "phone_ms": 4021,
+      "desktop_ms": 2750,
+      "upload_ms": 107,
+      "download_ms": 0,
+      "rtt_ms": 5,
+      "codec_ms": 28
+    },
+    "M3": {
+      "phone_ms": 104,
+      "desktop_ms": 47,
+      "upload_ms": 0,
+      "download_ms": 6,
+      "rtt_ms": 5,
+      "codec_ms": 36
+    },
+    "M4": {
+      "phone_ms": 2,
+      "desktop_ms": 0,
+      "upload_ms": 15,
+      "download_ms": 0,
+      "rtt_ms": 5,
+      "codec_ms": 9
+    }
+  },
+  "link": {
+    "upload_mbps": 31.42,
+    "download_mbps": 77.41,
+    "rtt_ms": 5.04
+  },
+  "source_runs": [
+    "s4-local-d77c3d633fd5",
+    "s4-remote-0c8be1605664"
+  ],
+  "successful": [
+    5,
+    5
+  ],
+  "attempted": [
+    5,
+    5
+  ]
+}

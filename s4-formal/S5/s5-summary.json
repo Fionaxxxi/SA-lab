@@ -1,0 +1,487 @@
+{
+  "event_count": 92,
+  "task_count": 10,
+  "tasks": [
+    {
+      "task_id": "2bd02401-eac5-4f6d-b537-ee2aac52263a",
+      "run_id": "manual-f2db5b81-8bfe-4b23-80c7-e626007df9d2",
+      "plan": "s5-initial",
+      "mode": "LOCAL",
+      "decision": "BASELINE_CONFIRMING",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 74
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 213
+        },
+        {
+          "node": "M2",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 5131
+        },
+        {
+          "node": "M3",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 678
+        },
+        {
+          "node": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        },
+        {
+          "node": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "feedback": true
+    },
+    {
+      "task_id": "111d8232-ab6e-420f-87d8-bdbde88f28c9",
+      "run_id": "manual-c01f62ed-7aa9-4fdd-b76b-7931f897f10f",
+      "plan": "s5-06a5c873-b348-42dc-9bc9-3dbc9d20a8e0",
+      "mode": "MANUAL_MIXED",
+      "decision": "BASELINE_PUBLISHED",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 42
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 123
+        },
+        {
+          "node": "M2",
+          "executor": "REMOTE",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2437
+        },
+        {
+          "node": "M3",
+          "executor": "REMOTE",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 46
+        },
+        {
+          "node": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 3
+        },
+        {
+          "node": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "feedback": true
+    },
+    {
+      "task_id": "d5c69862-64cb-43fd-b8b1-37c48a59fb5f",
+      "run_id": "manual-bfd6ec49-caf6-4acb-aec3-a6e6c4c2bbe0",
+      "plan": "s5-06a5c873-b348-42dc-9bc9-3dbc9d20a8e0",
+      "mode": "MANUAL_MIXED",
+      "decision": "SIMULATED_WEAK_CONFIRMING",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 55
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 103
+        },
+        {
+          "node": "M2",
+          "executor": "REMOTE",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2468
+        },
+        {
+          "node": "M3",
+          "executor": "REMOTE",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 30
+        },
+        {
+          "node": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2
+        },
+        {
+          "node": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "feedback": true
+    },
+    {
+      "task_id": "bd363741-f9e2-484a-a6f0-b0a5bbe3fd43",
+      "run_id": "manual-44e5a321-d2b6-49aa-8e30-8b26974bc8e9",
+      "plan": "s5-ec79921b-b893-4725-96c4-4a4268d856a2",
+      "mode": "LOCAL",
+      "decision": "SIMULATED_WEAK_PUBLISHED",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 55
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 105
+        },
+        {
+          "node": "M2",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 4053
+        },
+        {
+          "node": "M3",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 108
+        },
+        {
+          "node": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        },
+        {
+          "node": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "feedback": true
+    },
+    {
+      "task_id": "30c0222d-17ab-4aa2-a5c6-0b32b4261f62",
+      "run_id": "manual-690e7f6a-4f95-4b50-92f7-41192ec2bead",
+      "plan": "s5-ec79921b-b893-4725-96c4-4a4268d856a2",
+      "mode": "LOCAL",
+      "decision": "BASELINE_CONFIRMING",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 64
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 136
+        },
+        {
+          "node": "M2",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 4078
+        },
+        {
+          "node": "M3",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 100
+        },
+        {
+          "node": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        },
+        {
+          "node": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "feedback": true
+    },
+    {
+      "task_id": "f08b2852-6e6e-489a-8005-9e0e1e639a98",
+      "run_id": "manual-40d9f907-6529-467c-b8bd-482b47849d8a",
+      "plan": "s5-a849a98d-4115-40d0-a84e-b510c167a92d",
+      "mode": "MANUAL_MIXED",
+      "decision": "BASELINE_PUBLISHED",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 44
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 108
+        },
+        {
+          "node": "M2",
+          "executor": "REMOTE",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2375
+        },
+        {
+          "node": "M3",
+          "executor": "REMOTE",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 30
+        },
+        {
+          "node": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2
+        },
+        {
+          "node": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "feedback": true
+    },
+    {
+      "task_id": "0aefe673-28a4-47d8-98c6-ad68e2e1518e",
+      "run_id": "manual-d5557829-4225-49a7-9b47-6040a06a8e1a",
+      "plan": "s5-a849a98d-4115-40d0-a84e-b510c167a92d",
+      "mode": "MANUAL_MIXED",
+      "decision": "BASELINE_SAME_PLACEMENT",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 80
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 105
+        },
+        {
+          "node": "M2",
+          "executor": "REMOTE",
+          "status": "ERROR",
+          "error": "DEADLINE_EXCEEDED",
+          "elapsed_ms": 0
+        },
+        {
+          "node": "M2",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 4082
+        },
+        {
+          "node": "M3",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 104
+        },
+        {
+          "node": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        },
+        {
+          "node": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "feedback": true
+    },
+    {
+      "task_id": "f0b29811-8e51-43e1-9db0-70fd93af557b",
+      "run_id": "manual-ecfe1728-1b41-450d-ab39-890d61626707",
+      "plan": "s5-a849a98d-4115-40d0-a84e-b510c167a92d",
+      "mode": "MANUAL_MIXED",
+      "decision": "BASELINE_SAME_PLACEMENT",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 36
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 215
+        },
+        {
+          "node": "M2",
+          "executor": "REMOTE",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2750
+        },
+        {
+          "node": "M3",
+          "executor": "REMOTE",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 47
+        },
+        {
+          "node": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 2
+        },
+        {
+          "node": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 1
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "feedback": true
+    },
+    {
+      "task_id": "a27eaa77-dea5-49c2-a1fd-a9d558799e58",
+      "run_id": "manual-aea3f4e2-ee2e-4d74-8cc5-93f4f47c3ed6",
+      "plan": "s5-a849a98d-4115-40d0-a84e-b510c167a92d",
+      "mode": "MANUAL_MIXED",
+      "decision": "BASELINE_SAME_PLACEMENT",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 38
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "IGNORED",
+          "error": null,
+          "elapsed_ms": 241
+        }
+      ],
+      "terminal": "CANCELLED",
+      "feedback": false
+    },
+    {
+      "task_id": "c39b5885-68ce-4b35-8966-444b4641692f",
+      "run_id": "manual-fe5bac2e-8137-4aec-9b06-32513625c004",
+      "plan": "s5-a849a98d-4115-40d0-a84e-b510c167a92d",
+      "mode": "MANUAL_MIXED",
+      "decision": "BASELINE_SAME_PLACEMENT",
+      "modules": [
+        {
+          "node": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 50
+        },
+        {
+          "node": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "error": null,
+          "elapsed_ms": 116
+        }
+      ],
+      "terminal": "INTERRUPTED",
+      "feedback": false
+    }
+  ]
+}

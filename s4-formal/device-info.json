@@ -1,0 +1,20 @@
+{
+  "device_info_schema_version": 1,
+  "device": {
+    "device_id": "android-63cb4fa7-7ff6-47d3-b177-694f670f574c",
+    "model": "ELI-AN00",
+    "android_version": "16",
+    "abi": "arm64-v8a",
+    "power_mode": "NORMAL",
+    "charging": true,
+    "battery_percent": 80,
+    "temperature_c": 34
+  },
+  "runtime": {
+    "apk_version": "0.3.6-s456-dev",
+    "apk_commit": "d689afe7e6bbdd820a2db92919a2a605c6b76a51",
+    "model_version": "modelset-e8f8c211226b-066409f3d9db-9ba59cbaae79",
+    "config_version": "rules-v2",
+    "model_manifest_sha256": "86344db864bd2f065b909807ea9796fdc362bc0b5d0673175e7da5ed6a342b9a"
+  }
+}

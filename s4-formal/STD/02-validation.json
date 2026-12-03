@@ -1,0 +1,49 @@
+{
+  "registered_event_count": 909,
+  "unregistered_event_count": 0,
+  "run_count": 2,
+  "passed": true,
+  "audio_files_included": false,
+  "metrics": [
+    {
+      "run_id": "s4-local-c181b40b06cb",
+      "device_id": "android-63cb4fa7-7ff6-47d3-b177-694f670f574c",
+      "mode": "LOCAL",
+      "input_source": "IMPORT",
+      "observed_tasks": 51,
+      "effective_tasks": 51,
+      "successful_tasks": 51,
+      "unknown_effective_input": 0,
+      "completion_rate": 1.0,
+      "latency_n": 51,
+      "p50_ms": 5434.0,
+      "p90_ms": 5535.0,
+      "p99_ms": 28345.0,
+      "jitter_ms": 101.0,
+      "rtf_p90": 0.5539118191174335,
+      "failed": 0,
+      "cancelled": 0,
+      "interrupted": 0
+    },
+    {
+      "run_id": "s4-remote-08d1ebf1e176",
+      "device_id": "android-63cb4fa7-7ff6-47d3-b177-694f670f574c",
+      "mode": "REMOTE",
+      "input_source": "IMPORT",
+      "observed_tasks": 50,
+      "effective_tasks": 50,
+      "successful_tasks": 50,
+      "unknown_effective_input": 0,
+      "completion_rate": 1.0,
+      "latency_n": 50,
+      "p50_ms": 3247.0,
+      "p90_ms": 3569.9,
+      "p99_ms": 3748.24,
+      "jitter_ms": 322.9000000000001,
+      "rtf_p90": 0.35314782894196833,
+      "failed": 0,
+      "cancelled": 0,
+      "interrupted": 0
+    }
+  ]
+}

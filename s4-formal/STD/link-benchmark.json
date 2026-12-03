@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-12-03 11:40 (UTC+8)",
+  "link": "手机热点 HONOR 200 局域网；手机 10.149.79.249，PC 10.149.79.19",
+  "device": "ELI-AN00 / Android 16",
+  "download_mbps": {
+    "method": "PC 临时 HTTP 服务 GET /download，5MB 零流，手机 toybox curl 下载，三轮",
+    "mbps_per_run": [64.96, 81.36, 77.41],
+    "median_mbps": 77.41,
+    "mean_mbps": 74.57
+  },
+  "upload_mbps": {
+    "method": "PC 临时 TCP 接收端，手机 nc 推送 S17-R6.wav (1,900,592 B)，三轮",
+    "mbps_per_run": [27.29, 31.66, 31.42],
+    "median_mbps": 31.42,
+    "mean_mbps": 30.12
+  },
+  "rtt_ms": {
+    "method": "ping -c 10 到 10.149.79.19，0% 丢包",
+    "per_run_ms": [77.2, 3.02, 5.37, 2.81, 4.7, 2.68, 12.1, 116.0, 10.0, 3.56],
+    "min_ms": 2.682,
+    "avg_ms": 23.78,
+    "median_ms": 5.035,
+    "max_ms": 116.234,
+    "mdev_ms": 37.627,
+    "note": "两次离群尖峰 77.2/116.0 ms 为热点瞬时抖动；cut 采用稳态中位 5.0 ms。"
+  },
+  "cut_input": {
+    "upload_mbps": 31.42,
+    "download_mbps": 77.41,
+    "rtt_ms": 5.04
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "cases": [
+    {
+      "case": "A",
+      "task_id": "65968064-641a-43f9-9a78-cbd81eeaee25",
+      "plan_version": "manual-LOCAL",
+      "nodes": [
+        {
+          "module": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 66,
+          "error_code": null
+        },
+        {
+          "module": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 349,
+          "error_code": null
+        },
+        {
+          "module": "M2",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 22064,
+          "error_code": null
+        },
+        {
+          "module": "M3",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 2678,
+          "error_code": null
+        },
+        {
+          "module": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 13,
+          "error_code": null
+        },
+        {
+          "module": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 6,
+          "error_code": null
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "terminal_error": null,
+      "feedback_visible": true
+    },
+    {
+      "case": "B",
+      "task_id": "0fffddc9-146e-4a49-88fb-6a3effd5652f",
+      "plan_version": "s4-689d599015b1b363",
+      "nodes": [
+        {
+          "module": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 37,
+          "error_code": null
+        },
+        {
+          "module": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 337,
+          "error_code": null
+        },
+        {
+          "module": "M2",
+          "executor": "REMOTE",
+          "status": "OK",
+          "elapsed_ms": 2859,
+          "error_code": null
+        },
+        {
+          "module": "M3",
+          "executor": "REMOTE",
+          "status": "OK",
+          "elapsed_ms": 125,
+          "error_code": null
+        },
+        {
+          "module": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 22,
+          "error_code": null
+        },
+        {
+          "module": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 2,
+          "error_code": null
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "terminal_error": null,
+      "feedback_visible": true
+    },
+    {
+      "case": "C",
+      "condition": "网关停止后的本地回退（路径甲：S5 动态完整路径；先正常跑铺垫任务确认混合计划发布，再停网关跑回退任务）",
+      "prewarm": [
+        {
+          "task_id": "069a9542-e2c9-44f1-925d-3354217206ea",
+          "plan_version": "s5-initial",
+          "decision": "BASELINE_CONFIRMING",
+          "terminal": "SUCCEEDED",
+          "feedback_visible": true,
+          "terminal_elapsed_ms": 28361,
+          "nodes": [
+            {
+              "module": "M0",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 63,
+              "error_code": null
+            },
+            {
+              "module": "M1",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 307,
+              "error_code": null
+            },
+            {
+              "module": "M2",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 20660,
+              "error_code": null
+            },
+            {
+              "module": "M3",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 2531,
+              "error_code": null
+            },
+            {
+              "module": "M4",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 5,
+              "error_code": null
+            },
+            {
+              "module": "M5",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 2,
+              "error_code": null
+            }
+          ]
+        },
+        {
+          "task_id": "780cab58-b3fe-4717-98ec-f4d7edd26bf4",
+          "plan_version": "s5-702ad567-67d1-4389-87d8-179617a1d03e",
+          "decision": "BASELINE_PUBLISHED",
+          "terminal": "SUCCEEDED",
+          "feedback_visible": true,
+          "terminal_elapsed_ms": 3609,
+          "nodes": [
+            {
+              "module": "M0",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 50,
+              "error_code": null
+            },
+            {
+              "module": "M1",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 169,
+              "error_code": null
+            },
+            {
+              "module": "M2",
+              "executor": "REMOTE",
+              "status": "OK",
+              "elapsed_ms": 2703,
+              "error_code": null
+            },
+            {
+              "module": "M3",
+              "executor": "REMOTE",
+              "status": "OK",
+              "elapsed_ms": 46,
+              "error_code": null
+            },
+            {
+              "module": "M4",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 5,
+              "error_code": null
+            },
+            {
+              "module": "M5",
+              "executor": "LOCAL",
+              "status": "OK",
+              "elapsed_ms": 2,
+              "error_code": null
+            }
+          ]
+        }
+      ],
+      "task_id": "2a46780a-bb58-422d-9204-fbda41c67582",
+      "plan_version": "s5-702ad567-67d1-4389-87d8-179617a1d03e",
+      "decision": "BASELINE_SAME_PLACEMENT",
+      "mode": "MANUAL_MIXED",
+      "run_id": "manual-3c8d73e4-678e-46e7-81a2-2bcfc01ed3dd",
+      "sample_id": "unregistered-5badcfe8-8d36-4c40-9010-9b75c83eee85",
+      "note": "S17.wav 与 S17-K3 哈希相同，自动匹配非唯一，sample_id=unregistered；experiment 子对象为空（纯 S5/手动模式未绑定运行配置）",
+      "fallback": {
+        "module": "M2",
+        "remote_status": "ERROR",
+        "remote_error_code": "DEADLINE_EXCEEDED",
+        "remote_elapsed_ms": 0,
+        "fallback_executor": "LOCAL",
+        "attempt": 2,
+        "fallback_status": "STARTED",
+        "post_fallback": "后续 M3/M4/M5 直接本地"
+      },
+      "nodes": [
+        {
+          "module": "M0",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 39,
+          "error_code": null
+        },
+        {
+          "module": "M1",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 131,
+          "error_code": null
+        },
+        {
+          "module": "M2",
+          "executor": "REMOTE",
+          "status": "ERROR",
+          "elapsed_ms": 0,
+          "error_code": "DEADLINE_EXCEEDED"
+        },
+        {
+          "module": "M2",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 3934,
+          "error_code": null,
+          "note": "FALLBACK 本地重试 attempt=2"
+        },
+        {
+          "module": "M3",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 110,
+          "error_code": null
+        },
+        {
+          "module": "M4",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 4,
+          "error_code": null
+        },
+        {
+          "module": "M5",
+          "executor": "LOCAL",
+          "status": "OK",
+          "elapsed_ms": 1,
+          "error_code": null
+        }
+      ],
+      "terminal": "SUCCEEDED",
+      "terminal_error": null,
+      "terminal_elapsed_ms": 14518,
+      "feedback_visible": true
+    }
+  ]
+}

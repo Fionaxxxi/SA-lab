@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "measurement_version": "measurement-v1",
+  "run_id": "s4-cut-5d389841964b",
+  "condition": "FIXTURE",
+  "device": {
+    "device_id": "android-63cb4fa7-7ff6-47d3-b177-694f670f574c",
+    "model": "ELI-AN00",
+    "android_version": "16",
+    "abi": "arm64-v8a",
+    "power_mode": "NORMAL",
+    "charging": true,
+    "battery_percent": 91,
+    "temperature_c": 38.0
+  },
+  "network": {
+    "mode": "WIFI",
+    "actual_bandwidth_mbps": null,
+    "actual_rtt_ms": null,
+    "profile_id": null
+  },
+  "input": {
+    "source": "IMPORT",
+    "duration_s": 59.392125,
+    "keypoint_count": 4,
+    "sample_manifest_sha256": "b3c1042b5f808163187ed99182cdb3bbde4906c413a7d67ebc0edcd701357335",
+    "topic_set": null
+  },
+  "runtime": {
+    "apk_commit": "d689afe7e6bbdd820a2db92919a2a605c6b76a51",
+    "apk_version": "0.3.6-s456-dev",
+    "model_version": "modelset-e8f8c211226b-066409f3d9db-9ba59cbaae79",
+    "config_version": "rules-v2",
+    "model_manifest_sha256": "86344db864bd2f065b909807ea9796fdc362bc0b5d0673175e7da5ed6a342b9a",
+    "service_commit": null,
+    "plan_version": "s4-3da4bd73fe59f304",
+    "mode": "MANUAL_MIXED",
+    "remote_modules": [
+      "M2",
+      "M3"
+    ],
+    "warmup": "WARM",
+    "cache_policy": "FIXED"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-12-02T23:20:00+08:00",
+  "device": {
+    "device_id": "android-63cb4fa7-7ff6-47d3-b177-694f670f574c",
+    "model": "ELI-AN00",
+    "android_version": "16",
+    "abi": "arm64-v8a"
+  },
+  "battery": {
+    "charging": true,
+    "charger": "USB",
+    "battery_percent": 91,
+    "temperature_c": 33.0,
+    "power_mode": "NORMAL"
+  },
+  "network": {
+    "phone_ip": "10.149.79.249",
+    "pc_ip": "10.149.79.19",
+    "link": "手机热点 HONOR 200 局域网",
+    "rtt_ms": {
+      "samples": 10,
+      "loss_pct": 0.0,
+      "min": 3.071,
+      "avg": 4.258,
+      "max": 6.116,
+      "mdev": 0.92
+    },
+    "upload_mbps": null,
+    "download_mbps": null,
+    "note": "带宽待本地/远程 ZIP 跑完后实测填入 cut"
+  },
+  "runtime": {
+    "apk_version": "0.3.6-s456-dev",
+    "version_code": 10,
+    "apk_commit": "d689afe7e6bbdd820a2db92919a2a605c6b76a51",
+    "model_version": "modelset-e8f8c211226b-066409f3d9db-9ba59cbaae79",
+    "config_version": "rules-v2"
+  }
+}

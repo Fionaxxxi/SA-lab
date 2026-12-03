@@ -1,0 +1,29 @@
+{
+  "registered_event_count": 459,
+  "unregistered_event_count": 0,
+  "run_count": 1,
+  "passed": true,
+  "audio_files_included": false,
+  "metrics": [
+    {
+      "run_id": "s4-local-c181b40b06cb",
+      "device_id": "android-63cb4fa7-7ff6-47d3-b177-694f670f574c",
+      "mode": "LOCAL",
+      "input_source": "IMPORT",
+      "observed_tasks": 51,
+      "effective_tasks": 51,
+      "successful_tasks": 51,
+      "unknown_effective_input": 0,
+      "completion_rate": 1.0,
+      "latency_n": 51,
+      "p50_ms": 5434.0,
+      "p90_ms": 5535.0,
+      "p99_ms": 28345.0,
+      "jitter_ms": 101.0,
+      "rtf_p90": 0.5539118191174335,
+      "failed": 0,
+      "cancelled": 0,
+      "interrupted": 0
+    }
+  ]
+}

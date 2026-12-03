@@ -1,0 +1,5 @@
+﻿demo=False config=rules-v2 model=modelset-e8f8c211226b-066409f3d9db-9ba59cbaae79
+M1=True
+M2=True
+M3=True
+M4=True

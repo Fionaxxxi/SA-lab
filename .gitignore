@@ -5,6 +5,7 @@
 /*.docx
 /~$*
 /docs/local/
+/s4-formal/操作清单.md
 
 # 本机配置、凭据及签名
 .env
