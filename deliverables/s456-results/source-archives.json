@@ -1,0 +1,27 @@
+{
+  "honor": {
+    "file": "S456-ELI-AN00-20261202.zip",
+    "bytes": 612251,
+    "sha256": "c20eec2ef7f6c33461263d3d4c18325d82175b9bca76fe86ac20bfe0b6094c4e"
+  },
+  "xiaomi-s4-preflight": {
+    "file": "S4_小米14首轮预检_20261202.zip",
+    "bytes": 62021,
+    "sha256": "c0f8dd44807eb6b1125d824e96bececbd3995f31a8b69e90a0f0d10258e82bbb"
+  },
+  "xiaomi-s4-standard": {
+    "file": "S4-小米14-标准组50次-20261204.zip",
+    "bytes": 338352,
+    "sha256": "61c2dda590d00c6299f8e7766ccfa461f327eec10c5bf6d67f441af823eec38d"
+  },
+  "xiaomi-s5": {
+    "file": "S5-小米14-补充功能验证-含重测-20261204.zip",
+    "bytes": 176029,
+    "sha256": "4e842014e42dae7e25db2c33075df502b006fdb15ab04c85c9798efde15983ce"
+  },
+  "xiaomi-s6": {
+    "file": "S6-小米14-单机复现验证-20261204.zip",
+    "bytes": 632923,
+    "sha256": "b2e38c7d5d1995b751938729661c970be62e05f6ed6e53dc4cc21e52b0355b75"
+  }
+}

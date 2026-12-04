@@ -1,0 +1,34 @@
+[
+  {
+    "case": "S17全本地",
+    "status": "SUCCEEDED",
+    "mode": "LOCAL",
+    "feedback_ms": "21154",
+    "fallback_count": "0",
+    "visible_count": "1"
+  },
+  {
+    "case": "S17全远程补充成本采集",
+    "status": "SUCCEEDED",
+    "mode": "REMOTE",
+    "feedback_ms": "11095",
+    "fallback_count": "0",
+    "visible_count": "1"
+  },
+  {
+    "case": "S17静态切分重测",
+    "status": "SUCCEEDED",
+    "mode": "MANUAL_MIXED",
+    "feedback_ms": "6683",
+    "fallback_count": "0",
+    "visible_count": "1"
+  },
+  {
+    "case": "S17动态停服回退",
+    "status": "SUCCEEDED",
+    "mode": "MANUAL_MIXED",
+    "feedback_ms": "7851",
+    "fallback_count": "1",
+    "visible_count": "1"
+  }
+]

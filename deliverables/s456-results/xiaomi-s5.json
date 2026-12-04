@@ -1,0 +1,277 @@
+{
+  "cancel-summary.json": {
+    "visible_count": 0
+  },
+  "connection-refill-summary.json": [
+    {
+      "status": "CREATED",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "BASELINE_SAME_PLACEMENT",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "OK",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "OK",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "ERROR",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "STARTED",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "OK",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "OK",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "OK",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "OK",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "SUCCEEDED",
+      "mode": "MANUAL_MIXED"
+    },
+    {
+      "status": "OK",
+      "mode": "MANUAL_MIXED"
+    }
+  ],
+  "gateway-stop-summary.json": {
+    "mode": "MANUAL_MIXED",
+    "decisions": [
+      "BASELINE_SAME_PLACEMENT"
+    ],
+    "fallbacks": 1,
+    "visible_count": 1,
+    "feedback_ms": [
+      7061
+    ],
+    "terminals": [
+      [
+        "SUCCEEDED",
+        null
+      ]
+    ]
+  },
+  "mixed-retest-summary.json": [
+    {
+      "status": "SUCCEEDED",
+      "mode": "LOCAL",
+      "decisions": [
+        "BASELINE_CONFIRMING"
+      ],
+      "fallbacks": 0,
+      "visible_count": 1,
+      "feedback_ms": 25370
+    },
+    {
+      "status": "SUCCEEDED",
+      "mode": "MANUAL_MIXED",
+      "decisions": [
+        "BASELINE_PUBLISHED"
+      ],
+      "fallbacks": 0,
+      "visible_count": 1,
+      "feedback_ms": 10476
+    }
+  ],
+  "recovery-pair-summary.json": [
+    {
+      "mode": "MANUAL_MIXED",
+      "decisions": [
+        "BASELINE_PUBLISHED"
+      ],
+      "fallbacks": 1,
+      "feedback_ms": [
+        16147
+      ]
+    },
+    {
+      "mode": "MANUAL_MIXED",
+      "decisions": [
+        "BASELINE_SAME_PLACEMENT"
+      ],
+      "fallbacks": 1,
+      "feedback_ms": [
+        15467
+      ]
+    }
+  ],
+  "reimport-first-summary.json": [
+    {
+      "status": "CREATED",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "BASELINE_CONFIRMING",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "SUCCEEDED",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    }
+  ],
+  "reimport-second-summary.json": [
+    {
+      "status": "CREATED",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "SUCCEEDED",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    }
+  ],
+  "remote-retest-summary.json": {
+    "status": "SUCCEEDED",
+    "mode": "REMOTE",
+    "fallbacks": 0,
+    "visible_count": 1,
+    "feedback_ms": 12338
+  },
+  "restart-summary.json": {
+    "after_status": "INTERRUPTED",
+    "after_visible": false
+  },
+  "weak-first-summary.json": [
+    {
+      "status": "CREATED",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "SUCCEEDED",
+      "mode": "LOCAL"
+    },
+    {
+      "status": "OK",
+      "mode": "LOCAL"
+    }
+  ],
+  "weak-pair-summary.json": [
+    {
+      "mode": "MANUAL_MIXED",
+      "decisions": [
+        "BASELINE_SAME_PLACEMENT"
+      ],
+      "fallbacks": 1,
+      "feedback_ms": [
+        16227
+      ]
+    },
+    {
+      "mode": "MANUAL_MIXED",
+      "decisions": [
+        "SIMULATED_WEAK_CONFIRMING"
+      ],
+      "fallbacks": 1,
+      "feedback_ms": [
+        16145
+      ]
+    },
+    {
+      "mode": "LOCAL",
+      "decisions": [
+        "SIMULATED_WEAK_PUBLISHED"
+      ],
+      "fallbacks": 0,
+      "feedback_ms": [
+        6000
+      ]
+    }
+  ]
+}

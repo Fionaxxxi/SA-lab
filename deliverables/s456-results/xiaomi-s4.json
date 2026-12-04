@@ -1,0 +1,42 @@
+{
+  "cut.zip": {
+    "attempts": 50,
+    "success": 50,
+    "visible": 50,
+    "p50_ms": 3615.0,
+    "p90_ms": 3669.7,
+    "p99_ms": 35852.65
+  },
+  "local.zip": {
+    "attempts": 50,
+    "success": 50,
+    "visible": 50,
+    "p50_ms": 3511.0,
+    "p90_ms": 3549.6,
+    "p99_ms": 28517.12
+  },
+  "mixed.zip": {
+    "attempts": 50,
+    "success": 50,
+    "visible": 50,
+    "p50_ms": 6253.0,
+    "p90_ms": 7089.3,
+    "p99_ms": 185403.03
+  },
+  "remote.zip": {
+    "attempts": 50,
+    "success": 50,
+    "visible": 50,
+    "p50_ms": 8022.5,
+    "p90_ms": 8896.0,
+    "p99_ms": 13254.29
+  },
+  "remote_failed.zip": {
+    "attempts": 50,
+    "success": 0,
+    "visible": 0,
+    "p50_ms": null,
+    "p90_ms": null,
+    "p99_ms": null
+  }
+}
