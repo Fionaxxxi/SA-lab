@@ -32,9 +32,11 @@ def edits(reference, actual):
 
 
 def aggregate(rows):
-    terminals, visible = {}, {}
+    terminals, visible, submitted = {}, {}, {}
     for row in rows:
         key = tuple(row[k] for k in ("run_id", "device_id", "task_id"))
+        if row["event"] == "TASK_SUBMITTED":
+            submitted.setdefault(key, row)
         if row["event"] in ("TASK_TERMINAL", "FEEDBACK_VISIBLE"):
             mapping = terminals if row["event"] == "TASK_TERMINAL" else visible
             if key in mapping and mapping[key] != row:
@@ -51,6 +53,18 @@ def aggregate(rows):
         rtf = [row["elapsed_ms"] / (row["audio_samples"] / 16000 * 1000) for _, row in success
                if row.get("audio_samples") and row.get("elapsed_ms") is not None]
         p50, p90, p99 = [percentile(delays, p) for p in (0.5, 0.9, 0.99)]
+        endpoints = [(submitted.get(key), visible.get(key, row)) for key, row in valid]
+        window_rows = [event for pair in endpoints for event in pair]
+        continuous_rate = None
+        if window_rows and all(event and event.get("clock_session_id") and
+                               isinstance(event.get("observed_at_monotonic_ms"), int)
+                               for event in window_rows):
+            sessions = {event["clock_session_id"] for event in window_rows}
+            if len(sessions) == 1:
+                start = min(first["observed_at_monotonic_ms"] for first, _ in endpoints)
+                finish = max(last["observed_at_monotonic_ms"] for _, last in endpoints)
+                if finish > start:
+                    continuous_rate = len(success) * 60_000 / (finish - start)
         result.append(dict(zip(("run_id", "device_id", "mode", "input_source"), group)) | {
             "observed_tasks": len(tasks), "effective_tasks": len(valid), "successful_tasks": len(success),
             "unknown_effective_input": sum(row.get("effective_input") is None for _, row in tasks),
@@ -58,6 +72,7 @@ def aggregate(rows):
             "latency_n": len(delays), "p50_ms": p50, "p90_ms": p90, "p99_ms": p99,
             "jitter_ms": p90 - p50 if p90 is not None else None,
             "rtf_p90": percentile(rtf, 0.9),
+            "continuous_run_tasks_per_min": continuous_rate,
             "failed": sum(row["status"] == "FAILED" for _, row in valid),
             "cancelled": sum(row["status"] == "CANCELLED" for _, row in valid),
             "interrupted": sum(row["status"] == "INTERRUPTED" for _, row in valid),

@@ -1,0 +1,39 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+top to bottom direction
+package "Android mobile/app" {
+[ui / MainActivity] as U
+[application / TaskCoordinator] as C
+[application / DynamicPlacement] as P
+[analysis / RealModules] as M
+[transport / RemoteExecutor] as T
+[文件日志与实验导出] as J
+U -down-> C
+U -right-> P
+C -down-> M
+C -down-> T
+C -down-> J
+}
+package "Windows server" {
+[HTTP v1 网关] as G
+[server/modules] as A
+G -right-> A
+}
+T -down-> G : HTTP v1
+package "离线实验工具" {
+[s4_selfserve] as X
+[static_cut] as S
+X -right-> S : 枚举复算
+}
+X ..> J : 读取导出包
+@enduml

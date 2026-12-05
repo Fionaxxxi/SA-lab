@@ -1,0 +1,38 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+actor "考生" as U
+participant "手机界面" as UI
+participant "任务协调器" as C
+participant "电脑网关" as G
+participant "本地执行器" as L
+U -> UI : 提交语音
+UI -> C : 输入与冻结计划
+C -> L : M1 分段
+L --> C : 有声片段
+C -> G : 请求 M2 转写
+alt M2 远端成功
+G --> C : 中文转写
+C -> G : 重新提交 M3，包含文本与要点
+G --> C : 向量返回手机
+else 可恢复故障且剩余预算足够
+G --> C : 错误码
+C -> L : M2 本地重试一次
+L --> C : 中文转写
+C -> L : 后续 M3 留本地
+L --> C : 语义向量
+end
+C -> L : M4 匹配
+L --> C : 分值与证据
+C --> UI : 终态与分析结果
+UI --> U : 显示反馈
+@enduml

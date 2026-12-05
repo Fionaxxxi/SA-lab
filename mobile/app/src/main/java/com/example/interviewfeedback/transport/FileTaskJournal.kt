@@ -83,6 +83,9 @@ class FileTaskJournal(private val directory: File) : TaskJournal {
 
 /** Export this file for measurement. It contains no audio, raw text, token or server address. */
 class JsonlEventSink(private val file: File) : EventSink {
+    private companion object {
+        val EVENT_CLOCK_SESSION: String = java.util.UUID.randomUUID().toString()
+    }
     @Synchronized
     override fun append(event: TaskEvent) {
         val task = event.task
@@ -99,6 +102,8 @@ class JsonlEventSink(private val file: File) : EventSink {
             "module_time_known" to timing?.moduleTimeKnown, "round_trip_ms" to timing?.roundTripMs,
             "serialize_ms" to timing?.encodeMs, "deserialize_ms" to timing?.decodeMs,
             "experiment" to task.experiment?.let(ExperimentFiles::link),
+            "clock_session_id" to EVENT_CLOCK_SESSION,
+            "observed_at_monotonic_ms" to (System.nanoTime() / 1_000_000L),
             "bytes_up" to (timing?.bytesUp ?: 0L), "bytes_down" to (timing?.bytesDown ?: 0L))
         file.appendText(data.toString() + "\n", Charsets.UTF_8)
     }

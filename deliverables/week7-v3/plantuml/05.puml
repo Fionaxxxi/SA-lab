@@ -1,0 +1,34 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+top to bottom direction
+package "Android 应用进程" {
+component "录入与反馈界面" as UI
+component "动态决策器" as P
+component "任务协调器" as C
+component "本地执行器" as L
+component "远程执行器" as R
+database "任务与事件文件" as J
+UI -down-> C : 提交、取消
+UI -right-> P : 成本与场景
+P -down-> C : 固定计划
+C -down-> L : 本地调用
+C -down-> R : 远端调用
+C -down-> J : 节点及终态
+}
+package "Windows 网关进程" {
+component "HTTP v1 网关" as G
+component "M1–M4 模型适配器" as M
+G -right-> M : 校验及分发
+}
+R -down-> G : 请求／响应
+@enduml

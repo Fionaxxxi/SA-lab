@@ -151,7 +151,7 @@ class MobileScreen(private val host: Activity, private val action: (String) -> U
         listOf("导入运行配置 JSON", "导入样本清单 JSON", "退出实验模式", "导出完整实验记录 ZIP", "导出实验事件 JSONL").forEach {
             lab.put(button(it, it), 8)
         }
-        listOf("S5 导入成本表", "S5 切换模拟链路", "S5 退出动态模式").forEach { lab.put(button(it, it), 8) }
+        listOf("S5 导入成本表", "S5 切换自动监测", "S5 切换模拟链路", "S5 退出动态模式").forEach { lab.put(button(it, it), 8) }
         val details = disclosure(page, "节点耗时与任务详情", "查看执行位置、节点耗时和任务编号。")
         details.put(timings, 8)
         page.put(text("语音回答反馈  ·  v" + com.example.interviewfeedback.BuildConfig.VERSION_NAME, 11f, muted), 22)

@@ -1,0 +1,44 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+hide circle
+entity "样本目录" as S {
+* sample_id
+--
+音频 SHA256
+题目与参考要点
+}
+entity "运行配置" as R {
+* run_id
+--
+设备、模型及计划版本
+}
+entity "任务快照" as T {
+* run_id / device_id / task_id
+--
+冻结归属与任务终态
+}
+entity "模块事件" as E {
+* module_id / attempt
+--
+执行端、时延、字节与错误
+}
+entity "可见反馈事件" as F {
+* task_id / event
+--
+用户可见时延
+}
+S ||--o{ T : 登记输入
+R ||--o{ T : 固定配置
+T ||--o{ E : 记录节点
+T ||--o| F : 反馈可见
+@enduml

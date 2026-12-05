@@ -1,0 +1,32 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+top to bottom direction
+rectangle "手机入口" {
+component "M0 音频录入与格式检查" as A
+}
+rectangle "可切分的推理模块" {
+component "M1 Silero VAD" as B
+component "M2 Vosk 中文转写" as C
+component "M3 SentencePiece 与 ONNX" as D
+component "M4 相似度与覆盖规则" as E
+}
+rectangle "手机反馈" {
+component "M5 转写、覆盖与证据" as F
+}
+A -down-> B : PCM
+B -right-> C : 片段与偏移
+C -down-> D : 文本与参考要点
+D -left-> E : 向量与句子身份
+E -down-> F : 判定与依据
+C ..> F : 完整转写
+@enduml

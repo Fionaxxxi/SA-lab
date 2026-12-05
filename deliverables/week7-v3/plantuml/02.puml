@@ -1,0 +1,35 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+left to right direction
+actor "考生" as U
+actor "实验员" as T
+rectangle "语音回答语义分析与反馈系统" {
+usecase "提交录音或 WAV" as A
+usecase "查看转写与要点" as B
+usecase "取消当前任务" as C
+usecase "配置样本与执行计划" as D
+usecase "运行切分对照" as E
+usecase "导出原始实验记录" as F
+A -[hidden]down- B
+B -[hidden]down- C
+D -[hidden]down- E
+E -[hidden]down- F
+A -[hidden]right- D
+}
+U -right- A
+U -right- B
+U -right- C
+D -right- T
+E -right- T
+F -right- T
+@enduml

@@ -1,0 +1,26 @@
+@startmindmap
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+* 系统效用
+** 性能
+*** 反馈时延
+**** P1 标准输入提交后 P90 ≤ 5 s（H,H）
+*** 时延波动
+**** P2 同组 P90−P50 ≤ 2 s（H,M）
+** 可用性
+*** 远端失效恢复
+**** A1 停网关后按预算回退一次（H,H）
+*** 任务终态一致
+**** A2 取消后不展示迟到结果（H,M）
+** 调度稳定性
+*** 计划变更
+**** D1 连续确认后下一任务采用新计划（H,M）
+** 可测试性
+*** 复算与身份追溯
+**** T1 样本及版本一致，能复算节点归属（H,M）
+** 数据保护
+*** 本地数据边界
+**** S1 本地模式无模块网关传输（H,L）
+@endmindmap

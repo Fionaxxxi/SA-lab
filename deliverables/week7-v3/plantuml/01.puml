@@ -1,0 +1,22 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+left to right direction
+actor "考生" as U
+rectangle "语音反馈系统" {
+component "Android 应用" as A
+component "Windows 推理服务" as B
+A --> B : HTTP v1 模块调用
+}
+U --> A : 语音和参考要点
+A --> U : 转写、覆盖和依据
+@enduml

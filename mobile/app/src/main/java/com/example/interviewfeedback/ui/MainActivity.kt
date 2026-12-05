@@ -17,6 +17,7 @@ import com.example.interviewfeedback.analysis.semantic.RealModules
 import com.example.interviewfeedback.capture.*
 import com.example.interviewfeedback.transport.*
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.json.JSONObject
 import java.io.*
 import java.util.UUID
@@ -39,6 +40,10 @@ class MainActivity : Activity() {
     @Volatile private var s5Costs: Map<Module, StaticPlacement.Cost>? = null
     @Volatile private var s5Placement: DynamicPlacement? = null
     @Volatile private var s5Degraded = false
+    @Volatile private var s5Auto = false
+    private val placementSignals by lazy { PlacementSignals(applicationContext) }
+    private var baselineUpKbps: Double? = null
+    private var baselineDownKbps: Double? = null
 
     private var activeRun: RunDefinition? = null
     private var activeCatalog: SampleCatalog? = null
@@ -79,13 +84,18 @@ class MainActivity : Activity() {
             }
         }
         button("S5 导入成本表") { choose("application/json", 18) }
+        button("S5 切换自动监测") {
+            s5Auto = !s5Auto; s5Degraded = false
+            setStatus(if (s5Auto) "S5 自动监测已开" else "S5 自动监测已关")
+        }
         button("S5 切换模拟链路") {
+            s5Auto = false
             s5Degraded = !s5Degraded
             setStatus(if (s5Degraded) "S5 模拟弱网，后续任务重新估价" else "S5 正常链路，后续任务重新估价")
         }
         button("S5 退出动态模式") {
             if (busy.get()) { setStatus("请先结束当前任务"); return@button }
-            s5Costs = null; s5Placement = null; s5Degraded = false
+            s5Costs = null; s5Placement = null; s5Degraded = false; s5Auto = false
             setStatus("已退出 S5 动态模式")
         }
         button("导入运行配置 JSON") { choose("application/json", 14) }
@@ -315,6 +325,7 @@ class MainActivity : Activity() {
                 }
                 val costs = s5Costs
                 val degraded = s5Degraded
+                val signal = if (costs != null && s5Auto && !degraded) placementSignals.read(address.toHttpUrlOrNull()) else null
                 val decision = costs?.let { normal ->
                     check(bound == null) { "S5 请先退出 S4 实验模式" }
                     val controller = s5Placement ?: DynamicPlacement(
@@ -323,6 +334,8 @@ class MainActivity : Activity() {
                     ).also { s5Placement = it }
                     val adjusted = if (degraded) normal.mapValues { (_, cost) ->
                         cost.copy(rttMs = (cost.rttMs + 120000).coerceAtMost(1_000_000_000L))
+                    } else if (signal != null) normal.mapValues { (_, cost) ->
+                        signal.adjust(cost, baselineUpKbps, baselineDownKbps)
                     } else normal
                     controller.observe(adjusted, System.nanoTime() / 1_000_000L)
                 }
@@ -344,7 +357,7 @@ class MainActivity : Activity() {
                     bound?.sample?.id ?: ("unregistered-" + UUID.randomUUID()), bound?.sample?.effective,
                     submittedAtNanos = submitted, experiment = bound?.link)
                 if (decision != null) eventSink().append(TaskEvent(task, "S5_DECISION",
-                    (if (degraded) "SIMULATED_WEAK_" else "BASELINE_") + decision.reason.name))
+                    (signal?.eventLabel()?.plus("_") ?: if (degraded) "SIMULATED_WEAK_" else "BASELINE_") + decision.reason.name))
                 runOnUiThread { screen.setReference(keypoints); if (bound != null) points.setText(keypoints.joinToString("\n") { it.text }) }
                 if (cancelled.get()) engine.cancel(task.taskId)
                 engine.run(task.taskId, keypoints, 120000, priorAudioPreparationMs = prepMs) {
@@ -439,7 +452,10 @@ class MainActivity : Activity() {
                                 row.getLong("upload_ms"), row.getLong("download_ms"),
                                 row.getLong("rtt_ms"), row.getLong("codec_ms"))
                         }
-                        s5Placement = null; s5Degraded = false; s5Costs = parsed
+                        val link = document.optJSONObject("link")
+                        baselineUpKbps = link?.optDouble("upload_mbps")?.takeIf { it.isFinite() && it > 0 }?.times(1000)
+                        baselineDownKbps = link?.optDouble("download_mbps")?.takeIf { it.isFinite() && it > 0 }?.times(1000)
+                        s5Placement = null; s5Degraded = false; s5Auto = false; s5Costs = parsed
                     }
                     17 -> experiments.export(File(filesDir, "events.jsonl"), checkNotNull(contentResolver.openOutputStream(uri)))
                 }

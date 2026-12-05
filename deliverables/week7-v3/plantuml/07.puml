@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+top to bottom direction
+node "荣耀 HONOR 200" as H {
+artifact "Android 16 / 候选 APK" as HA
+}
+node "小米 14" as X {
+artifact "Android 15 / 候选 APK" as XA
+}
+node "Windows 网关 A" as A {
+artifact "Python / M1–M4" as WA
+}
+node "Windows 网关 B" as B {
+artifact "Python / M1–M4" as WB
+}
+H -[hidden]right- X
+A -[hidden]right- B
+HA -down- WA : WLAN 热点 / HTTP v1
+XA -down- WB : 局域网 / HTTP v1
+@enduml

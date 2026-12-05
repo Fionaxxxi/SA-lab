@@ -1,0 +1,32 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+hide empty description
+state "已创建" as Created
+state "运行中" as Running
+state "本地继续执行" as Fallback
+state "成功" as Success
+state "失败" as Failure
+state "已取消" as Cancel
+state "已中断" as Interrupt
+[*] --> Created : 输入有效
+Created --> Running : 冻结计划
+Running --> Success : 保存结果
+Running --> Failure : 不可恢复或预算耗尽
+Running --> Cancel : 用户取消
+Running --> Interrupt : 重启恢复时标记
+Running --> Fallback : 可恢复错误且预算允许
+Fallback --> Success : 本地完成
+Fallback --> Failure : 本地失败
+Fallback --> Cancel : 用户取消
+Fallback --> Interrupt : 进程中断
+@enduml

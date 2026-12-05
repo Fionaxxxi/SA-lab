@@ -1,0 +1,31 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+skinparam defaultFontSize 19
+scale 2
+skinparam shadowing false
+skinparam ArrowColor #405B70
+skinparam defaultFontColor #172F42
+skinparam packageBackgroundColor #F5F8FA
+skinparam componentBackgroundColor #EAF2F6
+skinparam rectangleBackgroundColor #F2F7FA
+skinparam nodesep 30
+skinparam ranksep 30
+left to right direction
+rectangle "M0 录入" as A
+rectangle "M1 切段" as B
+rectangle "M2 转写" as C
+rectangle "M3 编码" as D
+rectangle "M4 匹配" as E
+rectangle "M5 反馈" as F
+A --> B : PCM
+B --> C : 有声片段
+C --> D : 文本
+D --> E : 向量
+E --> F : 覆盖与证据
+C ..> F : 全文
+note bottom of D
+本地成本 Lⱼ
+远端总成本 = Rⱼ + 上行 + 下行 + RTT + 编解码
+远端调用由手机逐次中转
+end note
+@enduml
