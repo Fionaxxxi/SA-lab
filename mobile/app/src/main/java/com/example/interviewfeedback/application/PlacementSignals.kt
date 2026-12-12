@@ -11,17 +11,22 @@ import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
+import java.io.InterruptedIOException
+import java.net.ConnectException
+import java.net.NoRouteToHostException
+import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
 
 /** Samples device and gateway conditions on the task worker, before the plan is frozen. */
 class PlacementSignals(private val context: Context) {
     data class Sample(
         val reachable: Boolean, val probeMs: Long?, val upKbps: Int?, val downKbps: Int?,
-        val lowBattery: Boolean, val lowMemory: Boolean,
+        val lowBattery: Boolean, val lowMemory: Boolean, val probeResult: String,
     ) {
         fun eventLabel() = "AUTO_link=${if (reachable) "up" else "down"}" +
             "_probe=${probeMs ?: "na"}_up=${upKbps ?: "na"}_down=${downKbps ?: "na"}" +
-            "_battery=${if (lowBattery) 1 else 0}_memory=${if (lowMemory) 1 else 0}"
+            "_battery=${if (lowBattery) 1 else 0}_memory=${if (lowMemory) 1 else 0}" +
+            "_probe_result=$probeResult"
 
         fun adjust(cost: StaticPlacement.Cost, baselineUpKbps: Double?, baselineDownKbps: Double?): StaticPlacement.Cost {
             fun transfer(ms: Long, baseline: Double?, current: Int?): Long =
@@ -54,16 +59,27 @@ class PlacementSignals(private val context: Context) {
         val plugged = (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
         val saver = context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
         val lowBattery = saver || (!plugged && level >= 0 && scale > 0 && level.toLong() * 5 <= scale)
+        var probeResult = "NO_ENDPOINT"
         val probe = endpoint?.let { url ->
             val started = System.nanoTime()
             try {
                 val health = url.newBuilder().encodedPath("/healthz").query(null).fragment(null).build()
                 client.newCall(Request.Builder().url(health).build()).execute().use {
+                    probeResult = "HTTP_${it.code}"
                     if (it.isSuccessful) (System.nanoTime() - started) / 1_000_000 else null
                 }
-            } catch (_: IOException) { null }
+            } catch (error: IOException) {
+                probeResult = when (error) {
+                    is InterruptedIOException -> "TIMEOUT_OR_INTERRUPTED"
+                    is UnknownHostException -> "DNS_ERROR"
+                    is NoRouteToHostException -> "NO_ROUTE"
+                    is ConnectException -> "CONNECT_ERROR"
+                    else -> "IO_${error.javaClass.simpleName}"
+                }
+                null
+            }
         }
         return Sample(probe != null, probe, link?.linkUpstreamBandwidthKbps?.takeIf { it > 0 },
-            link?.linkDownstreamBandwidthKbps?.takeIf { it > 0 }, lowBattery, memory.lowMemory)
+            link?.linkDownstreamBandwidthKbps?.takeIf { it > 0 }, lowBattery, memory.lowMemory, probeResult)
     }
 }

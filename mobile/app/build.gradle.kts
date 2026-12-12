@@ -15,8 +15,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 31
-        versionCode = 11
-        versionName = "0.3.7-s5-signals-dev"
+        versionCode = 12
+        versionName = "0.3.8-s5-probe-diagnostics-dev"
         buildConfigField("String", "SOURCE_REVISION", "\"" + providers.gradleProperty("sourceRevision").getOrElse("UNVERSIONED") + "\"")
         ndk { abiFilters += "arm64-v8a" }
     }
