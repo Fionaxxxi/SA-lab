@@ -31,3 +31,11 @@ server/desktop/app.py：任务状态、原始 WAV 解析、真实模块加载复
 5 项新界面后端测试覆盖：本机/同源/会话校验、错误输入、任务进度与结果下载、模型复用、单任务约束、取消迟到结果以及缺模型提示。连同既有测试共 34 项通过。测试中的 fixture 与真实模型浏览器记录分别标记，不冒充手机实测。
 
 电脑前端是辅助使用入口，不等于手机采集或正式质量评价。手机实测从确认 Android 型号/系统/剩余存储、传入 APK 与模型包、安装导入、离线固定样例开始，由用户逐步操作并记录实际结果。没有数据线可后续用同一局域网传文件，无需先连接 ADB。
+
+## 面试练习与百炼
+
+在仓库根目录配置被 Git 忽略的 .env.llm.local，填写 DASHSCOPE_API_KEY、LLM_BASE_URL 和 LLM_MODEL。密钥由本机服务读取。
+
+    D:\miniconda3\envs\software_architecture\python.exe -m server.desktop.launch --output outputs/Desktop-Web-Results
+
+浏览器访问 http://127.0.0.1:8765/interview。可生成题目或填写真题和出处，录音、导入音频或输入文字，校对后提交评分。音频转写使用本地模型，在线评分处理确认后的文字。刷新可恢复浏览器中的练习；服务重启后需重新准备题目才能提交。原语音分析工作台位于 /。

@@ -17,6 +17,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, FileResponse, Response
 from server.modules.audio_io import read_wav
 from server.modules.integration import load_registry
 from server.gateway.protocol import ProtocolError
+from server.desktop.interview import interview_router
 
 STATIC = Path(__file__).parent/'static'
 MAX_WAV = 8*1024*1024
@@ -46,10 +47,10 @@ class DesktopEngine:
             if job_id not in self.jobs: raise KeyError(job_id)
             return copy.deepcopy(self.jobs[job_id])
 
-    def submit(self, name, raw, points, synthetic=False):
+    def submit(self, name, raw, points, synthetic=False, transcription_only=False):
         if not raw or len(raw)>MAX_WAV: raise ValueError('音频文件大小须在 0–8 MB 之间。')
         points = [text.strip() for text in points if isinstance(text,str) and text.strip()]
-        if not 1<=len(points)<=100 or any(len(text)>1000 for text in points):
+        if not transcription_only and (not 1<=len(points)<=100 or any(len(text)>1000 for text in points)):
             raise ValueError('请填写 1–100 个参考要点，每项不超过 1000 字。')
         with self.lock:
             if self.active is not None: raise RuntimeError('当前任务尚未结束，请等待。')
@@ -61,7 +62,7 @@ class DesktopEngine:
             self.active = job_id
             for key in list(self.jobs)[:-30]:
                 del self.jobs[key]
-            self.pool.submit(self.run,job_id,raw,points)
+            self.pool.submit(self.run,job_id,raw,points,transcription_only)
             return job_id
 
     def update(self, job_id, **values):
@@ -78,7 +79,7 @@ class DesktopEngine:
             job['stage'] = '正在取消，等待当前模型调用结束'
             return True
 
-    def run(self,job_id,raw,points):
+    def run(self,job_id,raw,points,transcription_only=False):
         path = self.output/(job_id+'.input.wav')
         started = time.perf_counter()
         try:
@@ -100,7 +101,7 @@ class DesktopEngine:
             outputs,timings = {},{}
             analysis_started = time.perf_counter()
             keypoints = [{'keypoint_id':f'k{i+1}','text':text} for i,text in enumerate(points)]
-            for index,module in enumerate(STAGES):
+            for index,module in enumerate(list(STAGES)[:2] if transcription_only else STAGES):
                 if self.cancelled(job_id): return
                 self.update(job_id,status='RUNNING',stage=STAGES[module],progress=20+index*20)
                 begin = time.perf_counter()
@@ -115,7 +116,7 @@ class DesktopEngine:
                 'audio_duration_s':duration,'model_version':self.manifest['model_version'],'config_version':self.manifest['config_version'],
                 'reference_keypoints':keypoints,'model_load_ms':self.load_ms,'inference_ms':(time.perf_counter()-analysis_started)*1000,
                 'total_ms':(time.perf_counter()-started)*1000,'module_ms':timings,
-                'transcript':outputs['M2']['transcript'],'matches':outputs['M4']['matches']}
+                'transcript':outputs['M2']['transcript'],'matches':outputs.get('M4', {}).get('matches', [])}
             text = '# 电脑语音回答分析\n\n来源：'+result['source_wav']+'\n\n数据标签：'+result['condition']+'\n\n'+result['transcript']['full_text']+'\n\n'
             for point,match in zip(keypoints,result['matches'],strict=True):
                 text += '- '+point['text']+'：'+('已覆盖' if match['covered'] else '可能遗漏')+f'（{match["score"]:.3f}）\n  依据：'+match['evidence_text']+'\n'
@@ -149,6 +150,7 @@ def create_app(models,output,sample=None,loader=load_registry):
         await asyncio.to_thread(engine.close)
     app = FastAPI(docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
     app.state.engine = engine
+    app.include_router(interview_router())
     key = secrets.token_urlsafe(32)
 
     @app.middleware('http')
@@ -176,9 +178,13 @@ def create_app(models,output,sample=None,loader=load_registry):
     @app.get('/')
     def index(): return HTMLResponse((STATIC/'index.html').read_text('utf-8').replace('__DESKTOP_KEY__',key))
 
+    @app.get('/interview')
+    def interview_page():
+        return index()
+
     @app.get('/assets/{name}')
     def assets(name:str):
-        if name not in ('app.js','app.css'): return Response(status_code=404)
+        if name not in ('app.js','app.css','interview.js','interview.css'): return Response(status_code=404)
         return FileResponse(STATIC/name)
 
     @app.get('/api/status')
@@ -201,7 +207,8 @@ def create_app(models,output,sample=None,loader=load_registry):
             if len(raw)>MAX_REQUEST: return JSONResponse({'message':'文件过大，请选择不超过 60 秒的标准 WAV。'},413)
         try:
             data = json.loads(raw)
-            points = data['keypoints']
+            transcription_only = data.get('transcription_only') is True
+            points = [] if transcription_only else data['keypoints']
             if not isinstance(points,list) or any(not isinstance(p,str) for p in points): raise ValueError('参考要点格式错误。')
             synthetic = data.get('use_sample') is True
             if synthetic:
@@ -211,7 +218,7 @@ def create_app(models,output,sample=None,loader=load_registry):
             else:
                 audio = base64.b64decode(data['audio_base64'],validate=True)
                 name = data.get('name','answer.wav')
-            job_id = engine.submit(name,audio,points,synthetic)
+            job_id = engine.submit(name,audio,points,synthetic,transcription_only)
             return JSONResponse({'id':job_id},202)
         except RuntimeError as error: return JSONResponse({'message':str(error)},409)
         except (ValueError,TypeError,KeyError,binascii.Error): return JSONResponse({'message':'请检查音频文件和参考要点，音频须为 16 kHz 单声道 PCM WAV。'},400)

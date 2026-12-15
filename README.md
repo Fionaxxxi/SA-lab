@@ -1,8 +1,20 @@
 # 公务员模拟面试语音作答分析
 
-本分支扩展三人的 S0–S3 责任区，包含 Android 录音与导入、离线语音分析、反馈页面，电脑端真实算法适配器，以及端云执行协议和基线统计工具。
+## 项目目录与当前入口
 
-使用入口与真实验收条件见 [三人实施说明](docs/team-s0-s3.md)。Android arm64 调试 APK 已完整构建并通过签名校验；三种真实模型的电脑直接调用与 HTTP 回环已经通过合成语音诊断。模型包逐一验证了 25 个运行文件的 SHA256。双机运行、至少 30 段人工标注录音、真实性能与质量仍待实际验证。交付证据中的 demo、fixture、JVM 记录分别标记了固定样例的范围。
+| 目录 | 用途 |
+| --- | --- |
+| [mobile](mobile/) | Android 客户端与本地语音分析 |
+| [server](server/) | Python 网关、算法适配与桌面网页。网页代码位于 server/desktop/ |
+| [contracts](contracts/)、[planner](planner/) | 端云接口与切分求解 |
+| [scripts](scripts/) | 网关启动与实验入口 |
+| [docs](docs/) | 开发说明、升级计划与课程资料。任务书和模板在 [docs/course](docs/course/) |
+| [deliverables](deliverables/) | SAD V1.0、交付材料与历史报告 |
+| [实验结果](deliverables/s456-results/) | 最新独立测试报告、联合日志与原始证据索引 |
+
+双机实验与验收以 [S4–S6 阶段报告](docs/S4-S6实施计划与验收结果.md) 和结果目录为准。网页迭代见 [升级与真题在线验收计划](docs/网页端升级优化与真题在线验收计划.md)。百炼配置使用仓库根目录下被 Git 忽略的本地环境文件。
+
+## 开发与运行说明
 
 | 入口 | 内容 |
 | --- | --- |
@@ -24,3 +36,4 @@ APK 0.2.0 的节点计时面板、运行配置/样本自动关联及完整记录
 质量审核统计、逐观测 CER 分布和报告入口见 [质量报告说明](docs/quality-report.md)。运行 python -m experiments.scripts.quality_metrics <审核JSON> --output <新目录>。
 
 电脑浏览器前端现已提供，双击本机 outputs/打开电脑界面.cmd 自动打开。选择 WAV 或合成示例，页面直接显示转写、要点覆盖、证据及耗时，详见 [电脑前端说明](docs/desktop-frontend.md)。
+
